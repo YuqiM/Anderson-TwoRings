@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two rings, one spectrum • Lab</title>
+<style>
+body{background:#faf8f1;color:#102741;font:18px/1.5 system-ui;margin:5vh auto;width:min(92%,960px)}
+h1{font: bold clamp(32px,5vw,51px)/1.1 Georgia;margin:.4em 0}
+small{font:bold 14px system-ui;color:#00716a;letter-spacing:.05em}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+canvas{width:100%;height:auto}
+section,figure{border-radius:14px;background:white;margin:0;padding:20px;box-shadow:0 4px 16px #1529440c}
+label,select,input{display:block;margin:10px 0;width:100%;accent-color:#075d91;font:inherit}
+input{margin:10px 0 25px}
+output{overflow-wrap:anywhere;font-weight:bold;display:block;color:#085a92}
+#answer{color:#b34022}
+pre{overflow-x:auto;font:15px/1.4 monospace}
+footer{padding-top:24px;font-size:15px}
+a{color:#075d91}
+@media(max-width:710px){main{grid-template-columns:100%}body{font-size:16px}figure{padding:6px}}
+</style>
+<small>JSP-001035 &nbsp; / &nbsp; INTERACTIVE EXPOSITION</small>
+<h1>Two rings, one spectrum</h1>
+<p>The blue rings hit zero energy. The orange rings miss. At c = 4, try all three width rules and follow the two curves to the right. The numbers come from the finite frequency sum. Curves use the closed formula independently. Tiny discrepancies are rounding errors. This clean ring has no disorder.</p>
+<main><section><label for="mode">Detector width η</label><select id="mode"><option value="track">c / N</option><option value="wide">c / √N</option><option value="fixed">Fixed at c / 100</option></select><label id="order" for="n"></label><input id="n" type="range" min="1" max="100" value="3"><label id="power" for="e"></label><input id="e" type="range" min="10" max="120" value="40"><div aria-live="polite"><output id="metrics"></output><output id="answer"></output></div></section>
+<figure><canvas width="1120" height="710" aria-label="Readings for two ring families"></canvas></figure></main>
+<pre id="table"></pre>
+<footer><a href="Essay.pdf">Read the derivation</a> · Yuqi Meng project · AI-assisted · v1.0.0</footer>
+<script id="math">
+function finite(n,h){
+ let s=0;
+ for(let j=0;j<n;j++)s+=h/(4*Math.cos(2*Math.PI*j/n)**2+h*h);
+ return s/n;
+}
+function exact(n,h){
+ let x=(n%4===0?1:-1)*Math.exp(-n*Math.asinh(h/2));
+ return (1+x)/(1-x)/Math.hypot(2,h);
+}
+function width(n,c,mode){
+ return mode==='track'?c/n:mode==='wide'?c/Math.sqrt(n):c/100;
+}
+</script>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),blue='#085a92',red='#b34022',grid='#c6cfd7';
+ctx.scale(2,2);
+const read=id=>document.getElementById(id).value,show=(id,s)=>document.getElementById(id).textContent=s;
+function segment(a,b,col,w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function label(x,y,t){ctx.fillStyle='#152944';ctx.font='19px system-ui';ctx.fillText(t,x,y)}
+function render(){
+ctx.clearRect(0,0,560,355);
+const m=+read('n'),c=+read('e')/10,mode=read('mode'),n=4*m;
+show('order','Ring sizes '+n+' and '+(n+2));show('power','Scale c = '+c.toFixed(1));
+const results=[n,n+2].map(a=>finite(a,width(a,c,mode)));
+show('metrics','Peak family ≈ '+results[0].toFixed(7));
+show('answer','Gap family ≈ '+results[1].toFixed(7));
+let cap=Math.max(.6,exact(4,width(4,c,mode)),results[0],2/c+.5);
+if(mode==='fixed')cap=Math.max(.6,exact(4,c/100));
+const y=x=>281-234*x/cap, X=k=>45+465*(k-1)/99;
+segment([45,281],[525,281],grid);segment([45,y(.5)],[525,y(.5)],grid);
+label(3,y(.5)-6,'½');label(4,29,cap.toFixed(2));label(45,325,'m from 1 to 100    /    N = 4m or 4m+2');
+for(let d of [0,2]){
+ const f=k=>exact(4*k+d,width(4*k+d,c,mode)),color=d?red:blue;
+ for(let k=2;k<=100;k++)segment([X(k-1),y(f(k-1))],[X(k),y(f(k))],color,2.7);
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(X(m),y(f(m)),6,0,2*Math.PI);ctx.fill();
+}
+show('table',' N       width        |sum − formula|\n'+[n,n+2].map((a,j)=>{let h=width(a,c,mode);return String(a).padStart(3)+'      '+h.toFixed(6)+'     '+Math.abs(exact(a,h)-results[j]).toExponential(2)}).join('\n'));
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+render();
+</script></html>

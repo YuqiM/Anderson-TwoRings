@@ -1,0 +1,16 @@
+Here are two rings of sites. One has just two extra sites.
+Put a detector at one site and tune it to zero energy.
+As we sharpen the detector, one reading explodes. The other fades away.
+The rings are perfectly clean. Their allowed frequencies explain the split.
+Each frequency lands on a tick around the circle. Energy is twice its horizontal coordinate.
+A ring with twelve sites hits the vertical axis twice. Fourteen sites miss it.
+Each hit contributes a peak whose height grows as the detector width shrinks.
+With no hits, every contribution eventually fades. Now reverse the order of the experiment.
+Hold the width fixed. Make both rings larger and larger.
+The ticks fill the circle. Both averages approach the same integral.
+Sharpen the detector afterwards, and the reading approaches one half.
+What happens if we sharpen the detector as the rings grow?
+At a width of four divided by the size, two different limits survive.
+The Anderson problem adds independent random potentials in at least three dimensions.
+It asks about an entire energy interval, for almost every sample, across all input states.
+Our rings explain why a smooth reading from one finite experiment cannot settle that question.

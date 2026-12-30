@@ -1,0 +1,8 @@
+'ExampleLab.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.straddle' depends on axioms: [propext, Classical.choice, Quot.sound]
